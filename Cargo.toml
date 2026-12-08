@@ -1,0 +1,23 @@
+[package]
+name = "whisper-cli-rs"
+version = "0.1.0"
+edition = "2021"
+description = "A lightweight, memory-efficient replica of the OpenAI Whisper CLI in Rust powered by whisper-rs"
+
+[dependencies]
+# Whisper bindings for whisper.cpp
+whisper-rs = { version = "0.11", features = ["metal"] }
+
+# Command-line argument parsing
+clap = { version = "4.4", features = ["derive"] }
+
+# Audio decoding (pure Rust, supports MP3, WAV, FLAC, AAC, OGG)
+symphonia = { version = "0.5", features = ["all"] }
+
+# Serialization for JSON / TSV outputs
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling and utilities
+anyhow = "1.0"
+indicatif = "0.17"
